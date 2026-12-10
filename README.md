@@ -6,7 +6,7 @@ Laboratorium porównuje wdrożenie aplikacji Flask w modelach IaaS i PaaS na Mic
 
 - `implementacja/app.py`, `schema.sql` — aplikacja Flask i schemat PostgreSQL dla VM.
 - `implementacja/cloud-init.yaml` — szablon konfiguracji VM; Bicep wstawia do niego kod aplikacji i SQL w Base64.
-- `implementacja/main.bicep` — początkowy szablon infrastruktury. Końcowa VM została utworzona i poprawiona przez Azure Portal, więc parametry szablonu nie są pełnym eksportem jej stanu.
+- `implementacja/main.bicep` — Bicep dla nowego wdrożenia z potwierdzonymi ustawieniami VM: Germany West Central, Standard_D2ls_v7, Spot/Deallocate, użytkownik `azureuser`, dysk Standard HDD LRS 30 GiB oraz nazwy VM/VNet/podsieci/publicznego IP. Prefiksy VNet i podsieci są wymaganymi parametrami, bo dokładne CIDR nie zachowały się w zrzutach. Szablon nie jest eksportem istniejącego stanu i należy go wdrażać do nowej grupy zasobów, nie nadpisywać działającej VM.
 - `implementacja/paas/` — wariant Flask z SQLite i archiwum wdrożeniowe.
 - `Do_oddania/Sprawozdanie_Lab1.docx` — raport z wynikami i zrzutami.
 - `Do_oddania/Prezentacja_Lab1.pptx` — prezentacja do części teoretycznej.
@@ -17,7 +17,7 @@ Laboratorium porównuje wdrożenie aplikacji Flask w modelach IaaS i PaaS na Mic
 
 **PaaS:** Azure App Service Linux F1 w Sweden Central, Flask i SQLite dołączona do paczki. Plan F1 w pierwszym regionie był zablokowany limitem regionalnym.
 
-Wartości sekretów i prywatny klucz SSH nie należą do repozytorium. Do uruchomienia aplikacji IaaS wymagane są zmienne `DB_NAME`, `DB_USER`, `DB_PASSWORD` (oraz opcjonalnie `DB_HOST`). Pakiet PaaS uruchamia aplikację z bazą `lab1.db`.
+Bicep konfiguruje Spot z polityką Deallocate i pozostawia domyślną maksymalną cenę Spot Azure. Nie odtwarza ograniczenia do 1 z 2 vCPU z portalu. Cloud-init jest szablonem startowym; końcowa VM wymagała napraw przez Run Command z powodu błędu cloud-init. Wartości sekretów i prywatny klucz SSH nie należą do repozytorium. Do uruchomienia aplikacji IaaS wymagane są zmienne `DB_NAME`, `DB_USER`, `DB_PASSWORD` (oraz opcjonalnie `DB_HOST`). Pakiet PaaS uruchamia aplikację z bazą `lab1.db`.
 
 ## Koszty i ograniczenia
 

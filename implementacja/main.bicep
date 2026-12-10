@@ -1,8 +1,8 @@
 @description('Region wdrożenia Azure.')
-param location string = 'westeurope'
+param location string = 'germanywestcentral'
 
 @description('Nazwa użytkownika administratora Linux.')
-param adminUsername string = 'labadmin'
+param adminUsername string = 'azureuser'
 
 @description('Publiczny klucz SSH w formacie OpenSSH. Klucz prywatny zostaje na Twoim komputerze.')
 param sshPublicKey string
@@ -10,10 +10,18 @@ param sshPublicKey string
 @description('Twój publiczny adres IPv4 z maską /32, np. 203.0.113.10/32. Dostęp SSH jest ograniczony do tego adresu.')
 param sshSourceAddressPrefix string
 
-@description('Mały rozmiar VM do laboratorium. Jeżeli Azure go odrzuci, zmienimy SKU po konkretnej odpowiedzi wdrożenia.')
-param vmSize string = 'Standard_B1ms'
+@description('SKU użyte przez działającą VM. Dostępność przydziału zależy od regionu i pojemności Azure.')
+param vmSize string = 'Standard_D2ls_v7'
+
+@description('Prefiks adresów VNet. Podaj wartość z konfiguracji sieci albo wolny zakres dla nowego wdrożenia.')
+param vnetAddressPrefix string
+
+@description('Prefiks podsieci. Podaj wartość z konfiguracji sieci albo wolny zakres dla nowego wdrożenia.')
+param subnetAddressPrefix string
 
 var vmName = 'vm-lab1-cloud'
+var vnetName = 'vnet-germanywestcentral-1'
+var subnetName = 'snet-germanywestcentral-1'
 var cloudInitWithApp = replace(loadTextContent('./cloud-init.yaml'), '__APP_PY_BASE64__', base64(loadTextContent('./app.py')))
 var cloudInit = replace(cloudInitWithApp, '__SCHEMA_SQL_BASE64__', base64(loadTextContent('./schema.sql')))
 
@@ -53,17 +61,17 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
 }
 
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
-  name: 'vnet-lab1-cloud'
+  name: vnetName
   location: location
   properties: {
     addressSpace: {
-      addressPrefixes: [ '10.20.0.0/16' ]
+      addressPrefixes: [ vnetAddressPrefix ]
     }
     subnets: [
       {
-        name: 'default'
+        name: subnetName
         properties: {
-          addressPrefix: '10.20.1.0/24'
+          addressPrefix: subnetAddressPrefix
         }
       }
     ]
@@ -71,7 +79,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
 }
 
 resource publicIp 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
-  name: 'pip-lab1-cloud'
+  name: 'vm-lab1-cloud-ip'
   location: location
   sku: {
     name: 'Standard'
@@ -98,7 +106,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2024-05-01' = {
             id: publicIp.id
           }
           subnet: {
-            id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnet.name, 'default')
+            id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnet.name, subnetName)
           }
         }
       }
@@ -113,6 +121,8 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
     hardwareProfile: {
       vmSize: vmSize
     }
+    priority: 'Spot'
+    evictionPolicy: 'Deallocate'
     osProfile: {
       computerName: vmName
       adminUsername: adminUsername
@@ -140,6 +150,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
         name: 'osdisk-lab1-cloud'
         createOption: 'FromImage'
         deleteOption: 'Delete'
+        diskSizeGB: 30
         managedDisk: {
           storageAccountType: 'Standard_LRS'
         }
