@@ -1,0 +1,78 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+  - postgresql
+  - python3-flask
+  - python3-psycopg2
+  - gunicorn
+
+write_files:
+  - path: /opt/lab1/app.py
+    owner: root:root
+    permissions: '0644'
+    encoding: b64
+    content: aW1wb3J0IG9zCgppbXBvcnQgcHN5Y29wZzIKZnJvbSBmbGFzayBpbXBvcnQgRmxhc2ssIHJlbmRlcl90ZW1wbGF0ZV9zdHJpbmcKCmFwcCA9IEZsYXNrKF9fbmFtZV9fKQoKUEFHRSA9ICIiIjwhZG9jdHlwZSBodG1sPgo8aHRtbCBsYW5nPSJwbCI+CjxoZWFkPgogIDxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KICA8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiPgogIDx0aXRsZT5MYWIgMSDigJQgYXBsaWthY2phIHcgY2htdXJ6ZTwvdGl0bGU+CiAgPHN0eWxlPgogICAgYm9keSB7IGZvbnQ6IDE2cHggc3lzdGVtLXVpLCBzYW5zLXNlcmlmOyBtYXgtd2lkdGg6IDc2MHB4OyBtYXJnaW46IDNyZW0gYXV0bzsgcGFkZGluZzogMCAxcmVtOyBjb2xvcjogIzE3MjAzMzsgfQogICAgaDEgeyBjb2xvcjogIzA3NTk4NTsgfQogICAgbGkgeyBtYXJnaW46IC44cmVtIDA7IHBhZGRpbmc6IC44cmVtOyBiYWNrZ3JvdW5kOiAjZjFmNWY5OyBib3JkZXItcmFkaXVzOiAuNXJlbTsgfQogICAgc21hbGwgeyBjb2xvcjogIzY0NzQ4YjsgfQogIDwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CiAgPGgxPkFwbGlrYWNqYSBMYWIgMSBkemlhxYJhIHcgQXp1cmU8L2gxPgogIDxwPkZsYXNrIHBvYmllcmEgcG9uacW8c3plIHJla29yZHkgeiBQb3N0Z3JlU1FMLjwvcD4KICA8dWw+eyUgZm9yIHJvdyBpbiByb3dzICV9PGxpPjxzdHJvbmc+e3sgcm93WzFdIH19PC9zdHJvbmc+PGJyPnt7IHJvd1syXSB9fTxicj48c21hbGw+e3sgcm93WzNdIH19PC9zbWFsbD48L2xpPnslIGVuZGZvciAlfTwvdWw+CiAgPHA+PHNtYWxsPk1vZGVsOiBJYWFTIMK3IFZNIExpbnV4IMK3IE5naW54IMK3IEZsYXNrIMK3IFBvc3RncmVTUUw8L3NtYWxsPjwvcD4KPC9ib2R5Pgo8L2h0bWw+IiIiCgoKZGVmIGNvbm5lY3RfZGIoKToKICAgIHJldHVybiBwc3ljb3BnMi5jb25uZWN0KAogICAgICAgIGhvc3Q9b3MuZW52aXJvbi5nZXQoIkRCX0hPU1QiLCAiMTI3LjAuMC4xIiksCiAgICAgICAgZGJuYW1lPW9zLmVudmlyb25bIkRCX05BTUUiXSwKICAgICAgICB1c2VyPW9zLmVudmlyb25bIkRCX1VTRVIiXSwKICAgICAgICBwYXNzd29yZD1vcy5lbnZpcm9uWyJEQl9QQVNTV09SRCJdLAogICAgICAgIGNvbm5lY3RfdGltZW91dD0zLAogICAgKQoKCkBhcHAuZ2V0KCIvIikKZGVmIGluZGV4KCk6CiAgICB3aXRoIGNvbm5lY3RfZGIoKSBhcyBjb25uZWN0aW9uLCBjb25uZWN0aW9uLmN1cnNvcigpIGFzIGN1cnNvcjoKICAgICAgICBjdXJzb3IuZXhlY3V0ZSgiU0VMRUNUIGlkLCB0aXRsZSwgZGV0YWlscywgY3JlYXRlZF9hdCBGUk9NIGxhYl9lbnRyaWVzIE9SREVSIEJZIGlkIikKICAgICAgICByb3dzID0gY3Vyc29yLmZldGNoYWxsKCkKICAgIHJldHVybiByZW5kZXJfdGVtcGxhdGVfc3RyaW5nKFBBR0UsIHJvd3M9cm93cykKCgpAYXBwLmdldCgiL2hlYWx0aCIpCmRlZiBoZWFsdGgoKToKICAgIHdpdGggY29ubmVjdF9kYigpIGFzIGNvbm5lY3Rpb24sIGNvbm5lY3Rpb24uY3Vyc29yKCkgYXMgY3Vyc29yOgogICAgICAgIGN1cnNvci5leGVjdXRlKCJTRUxFQ1QgMSIpCiAgICByZXR1cm4geyJzdGF0dXMiOiAib2siLCAiZGF0YWJhc2UiOiAiY29ubmVjdGVkIn0K
+  - path: /opt/lab1/schema.sql
+    owner: root:root
+    permissions: '0644'
+    encoding: b64
+    content: Q1JFQVRFIFRBQkxFIGxhYl9lbnRyaWVzICgKICAgIGlkIGludGVnZXIgR0VORVJBVEVEIEFMV0FZUyBBUyBJREVOVElUWSBQUklNQVJZIEtFWSwKICAgIHRpdGxlIHRleHQgTk9UIE5VTEwsCiAgICBkZXRhaWxzIHRleHQgTk9UIE5VTEwsCiAgICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IE5PVCBOVUxMIERFRkFVTFQgbm93KCkKKTsKCklOU0VSVCBJTlRPIGxhYl9lbnRyaWVzICh0aXRsZSwgZGV0YWlscykgVkFMVUVTCiAgICAoJ0lhYVMnLCAnTWFzenluYSB3aXJ0dWFsbmEsIHN5c3RlbSBMaW51eCwgc2llxIcgaSBvcHJvZ3JhbW93YW5pZSB6YXJ6xIVkemFuZSBwcnpleiBzdHVkZW50YS4nKSwKICAgICgnQmF6YSBkYW55Y2gnLCAnQXBsaWthY2phIG9kY3p5dHVqZSB0ZSBwcnp5a8WCYWRvd2UgcmVrb3JkeSB6IFBvc3RncmVTUUwuJyksCiAgICAoJ1dkcm/FvGVuaWUnLCAnTmdpbnggcHJ6ZWthenVqZSBydWNoIEhUVFAgZG8gYXBsaWthY2ppIEZsYXNrLicpOwo=
+  - path: /etc/systemd/system/lab1-app.service
+    owner: root:root
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Lab 1 Flask application
+      After=network.target postgresql.service
+      Requires=postgresql.service
+
+      [Service]
+      User=www-data
+      Group=www-data
+      WorkingDirectory=/opt/lab1
+      EnvironmentFile=/etc/lab1-app.env
+      ExecStart=/usr/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+      Restart=on-failure
+
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/nginx/sites-available/lab1
+    owner: root:root
+    permissions: '0644'
+    content: |
+      server {
+          listen 80 default_server;
+          server_name _;
+          location / {
+              proxy_pass http://127.0.0.1:8000;
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+      }
+  - path: /usr/local/sbin/lab1-bootstrap
+    owner: root:root
+    permissions: '0750'
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      systemctl enable --now postgresql
+      DB_PASSWORD="$(openssl rand -hex 24)"
+      runuser -u postgres -- psql -v ON_ERROR_STOP=1 <<SQL
+      CREATE ROLE lab1app LOGIN PASSWORD '${DB_PASSWORD}';
+      CREATE DATABASE lab1 OWNER lab1app;
+      SQL
+      printf 'DB_NAME=lab1\nDB_USER=lab1app\nDB_PASSWORD=%s\n' "$DB_PASSWORD" > /etc/lab1-app.env
+      chown root:www-data /etc/lab1-app.env
+      chmod 0640 /etc/lab1-app.env
+      PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U lab1app -d lab1 -v ON_ERROR_STOP=1 -f /opt/lab1/schema.sql
+      ln -sf /etc/nginx/sites-available/lab1 /etc/nginx/sites-enabled/lab1
+      rm -f /etc/nginx/sites-enabled/default
+      nginx -t
+      systemctl daemon-reload
+      systemctl enable --now lab1-app nginx
+
+runcmd:
+  - [bash, /usr/local/sbin/lab1-bootstrap]

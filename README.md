@@ -1,0 +1,26 @@
+# Lab 1 — modele usług chmurowych i maszyny wirtualne
+
+Laboratorium porównuje wdrożenie aplikacji Flask w modelach IaaS i PaaS na Microsoft Azure. Dokumenty do oddania znajdują się w `Do_oddania/`.
+
+## Zawartość
+
+- `implementacja/app.py`, `schema.sql` — aplikacja Flask i schemat PostgreSQL dla VM.
+- `implementacja/cloud-init.yaml` — szablon konfiguracji VM; Bicep wstawia do niego kod aplikacji i SQL w Base64.
+- `implementacja/main.bicep` — początkowy szablon infrastruktury. Końcowa VM została utworzona i poprawiona przez Azure Portal, więc parametry szablonu nie są pełnym eksportem jej stanu.
+- `implementacja/paas/` — wariant Flask z SQLite i archiwum wdrożeniowe.
+- `Do_oddania/Sprawozdanie_Lab1.docx` — raport z wynikami i zrzutami.
+- `Do_oddania/Prezentacja_Lab1.pptx` — prezentacja do części teoretycznej.
+
+## Wdrożone warianty
+
+**IaaS:** Ubuntu Server 24.04 LTS, Standard_D2ls_v7 (2 vCPU/4 GiB), Azure Spot, Nginx, Gunicorn/Flask i PostgreSQL 16. HTTP jest dostępne przez port 80; SSH ograniczono do adresu autora. Baza działa lokalnie na VM. Przydział mniejszego SKU nie był dostępny w subskrypcji/regionie. VM jest w Germany West Central.
+
+**PaaS:** Azure App Service Linux F1 w Sweden Central, Flask i SQLite dołączona do paczki. Plan F1 w pierwszym regionie był zablokowany limitem regionalnym.
+
+Wartości sekretów i prywatny klucz SSH nie należą do repozytorium. Do uruchomienia aplikacji IaaS wymagane są zmienne `DB_NAME`, `DB_USER`, `DB_PASSWORD` (oraz opcjonalnie `DB_HOST`). Pakiet PaaS uruchamia aplikację z bazą `lab1.db`.
+
+## Koszty i ograniczenia
+
+W portalu podczas tworzenia Spot VM pokazano 0,0249 USD/h. Przy założeniu 730 h daje to około 18,18 USD/mies. za samo compute; dysk, adres IP, migawka i transfer są poza tym szacunkiem. Ograniczenie konfiguracji do 1 z 2 vCPU nie zmniejsza bazowej ceny VM. App Service F1 jest warstwą Free i ma ograniczenia zasobów. Budżet Azure skonfigurowano na 100 USD miesięcznie z progami 50%, 80% i 100%.
+
+Zasoby Azure pozostawiono do czasu oddania i oceny laboratorium. Po ocenie należy usunąć grupę `rg-lab1-cloud` i sprawdzić, czy App Service oraz plan w Sweden Central znajdują się w tej grupie, czy poza nią.
