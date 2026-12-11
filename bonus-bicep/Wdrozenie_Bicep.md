@@ -8,7 +8,7 @@
 - Zasoby oznaczono tagami `project=chmura-lab1`, `student=igor`, `task=bicep-bonus`.
 - Walidacja ARM: `Succeeded`; podgląd zmian wskazał utworzenie zasobów.
 - `cloud-init status --long`: `done`, bez błędów; `nginx`, `postgresql`, `lab1-app.service` aktywne.
-- Po starcie Nginx nadal wyświetlał stronę domyślną. Usunięto link `sites-enabled/default`, po czym test `/health` zwrócił HTTP 200, a strona wyświetliła trzy rekordy z PostgreSQL.
+- Po starcie Nginx nadal wyświetlał stronę domyślną; usunięto link `sites-enabled/default` i zrestartowano usługę. Test `/health` zwrócił HTTP 200, a strona wyświetliła trzy rekordy z PostgreSQL. Szablon cloud-init poprawiono tak, by po zmianie konfiguracji jawnie restartował Nginx przy kolejnych wdrożeniach.
 
 ## Ograniczenia napotkane
 

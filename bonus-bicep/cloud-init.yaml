@@ -73,6 +73,7 @@ write_files:
       nginx -t
       systemctl daemon-reload
       systemctl enable --now lab1-app nginx
+      systemctl restart nginx
 
 runcmd:
   - [bash, /usr/local/sbin/lab1-bootstrap]
