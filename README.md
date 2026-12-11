@@ -8,6 +8,7 @@ Laboratorium porównuje wdrożenie aplikacji Flask w modelach IaaS i PaaS na Mic
 - `implementacja/cloud-init.yaml` — szablon konfiguracji VM; Bicep wstawia do niego kod aplikacji i SQL w Base64.
 - `implementacja/main.bicep` — Bicep dla nowego wdrożenia z potwierdzonymi ustawieniami VM: Germany West Central, Standard_D2ls_v7, Spot/Deallocate, użytkownik `azureuser`, dysk Standard HDD LRS 30 GiB oraz nazwy VM/VNet/podsieci/publicznego IP. Prefiksy VNet i podsieci są wymaganymi parametrami, bo dokładne CIDR nie zachowały się w zrzutach. Szablon nie jest eksportem istniejącego stanu i należy go wdrażać do nowej grupy zasobów, nie nadpisywać działającej VM.
 - `implementacja/paas/` — wariant Flask z SQLite i archiwum wdrożeniowe.
+- `bonus-bicep/` — osobny Bicep do bonusowego wdrożenia VM; wdrożenie `lab1-bicep-bonus` w `rg-lab1-bicep` zakończyło się powodzeniem w Sweden Central.
 - `Do_oddania/Sprawozdanie_Lab1.docx` — raport z wynikami i zrzutami.
 - `Do_oddania/Prezentacja_Lab1.pptx` — prezentacja do części teoretycznej.
 
@@ -22,5 +23,7 @@ Bicep konfiguruje Spot z polityką Deallocate i pozostawia domyślną maksymaln�
 ## Koszty i ograniczenia
 
 W portalu podczas tworzenia Spot VM pokazano 0,0249 USD/h. Przy założeniu 730 h daje to około 18,18 USD/mies. za samo compute; dysk, adres IP, migawka i transfer są poza tym szacunkiem. Ograniczenie konfiguracji do 1 z 2 vCPU nie zmniejsza bazowej ceny VM. App Service F1 jest warstwą Free i ma ograniczenia zasobów. Budżet Azure skonfigurowano na 100 USD miesięcznie z progami 50%, 80% i 100%.
+
+Bonus Bicep: VM Spot `vm-lab1-bicep` (`Standard_D2ls_v7`) utworzona w Sweden Central z nową siecią i tagami; zapis w `bonus-bicep/Wdrozenie_Bicep.md`. Cloud-init zainstalował oprogramowanie i uruchomił usługi; po starcie ręcznie wyłączono domyślną stronę Nginx, po czym `/health` zwrócił HTTP 200. Jedna próba w Germany West Central została odrzucona przez limit Spot; wymuszenie 1 vCPU odrzucono dla tego SKU w Sweden Central.
 
 Zasoby Azure pozostawiono do czasu oddania i oceny laboratorium. Po ocenie należy usunąć grupę `rg-lab1-cloud` i sprawdzić, czy App Service oraz plan w Sweden Central znajdują się w tej grupie, czy poza nią.

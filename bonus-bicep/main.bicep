@@ -1,5 +1,5 @@
 @description('Region wdrożenia Azure.')
-param location string = 'germanywestcentral'
+param location string = 'swedencentral'
 
 @description('Nazwa użytkownika administratora Linux.')
 param adminUsername string = 'azureuser'
@@ -126,9 +126,6 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   properties: {
     hardwareProfile: {
       vmSize: vmSize
-      vmSizeProperties: {
-        vCPUsAvailable: 1
-      }
     }
     priority: 'Spot'
     evictionPolicy: 'Deallocate'
@@ -185,4 +182,3 @@ output vmName string = vm.name
 output publicIpAddress string = publicIp.properties.ipAddress
 output region string = location
 output size string = vmSize
-output configuredVcpus int = 1
