@@ -8,3 +8,5 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+/bonus-bicep/deploy.parameters.json
+/lab1-bicep-bonus.zip
